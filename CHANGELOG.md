@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.3.1] - 2026-12-11
+
 ### Changed
 
 - Minimal supported Dibi 4 version is now 4.1.3 (`dibi/dibi: ^4.1.3 || ^5.0`). CI now tests the lowest supported Dibi version; older Dibi 4 releases were never tested and hit a bug in Dibi's SQLite driver on PHP 7.4. Applications locked to Dibi < 4.1.3 stay on Lean Mapper 4.3.0 (Composer resolves it automatically).
+
+### Fixed
+
+- Repository: persistence (update, delete & M:N relationships) of entity with non-scalar primary key, e.g. UUID object returned by custom getter ([#173](https://github.com/Tharos/LeanMapper/pull/173))
 
 ## [4.3.0] - 2025-11-27
 
@@ -73,7 +79,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Older versions: see [GitHub Releases](https://github.com/Tharos/LeanMapper/releases).
 
-[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.3.0...HEAD
+[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.3.1...HEAD
+[4.3.1]: https://github.com/Tharos/LeanMapper/compare/v4.3.0...v4.3.1
 [4.3.0]: https://github.com/Tharos/LeanMapper/compare/v4.2.2...v4.3.0
 [4.2.2]: https://github.com/Tharos/LeanMapper/compare/v4.2.1...v4.2.2
 [4.2.1]: https://github.com/Tharos/LeanMapper/compare/v4.2.0...v4.2.1
