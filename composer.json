@@ -47,7 +47,7 @@
 	},
 	"extra": {
 		"branch-alias": {
-			"dev-develop": "4.3-dev"
+			"dev-develop": "4.4-dev"
 		}
 	}
 }
