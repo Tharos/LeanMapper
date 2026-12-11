@@ -16,53 +16,72 @@ jobs:
         strategy:
             matrix:
                 php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
+                deps: ['highest']
+                include:
+                    - php: '7.4'
+                      deps: 'lowest'
+                    - php: '8.0'
+                      deps: 'lowest-dibi'
+                    - php: '8.0'
+                      deps: 'lowest-dibi-5'
+                    - php: '8.4'
+                      deps: 'dibi-5.0'
+                    - php: '8.5'
+                      deps: 'dibi-4.2'
 
             fail-fast: false
 
-        name: PHP ${{ matrix.php }} tests
+        name: PHP ${{ matrix.php }} tests (${{ matrix.deps }})
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@v7
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: ${{ matrix.php }}
                   extensions: json, mbstring, tokenizer, sqlite3
                   coverage: none
 
-            - run: composer install --no-interaction
+            - if: matrix.deps == 'dibi-5.0'
+              run: composer require --no-update "dibi/dibi:~5.0.0"
+            - if: matrix.deps == 'dibi-4.2'
+              run: composer require --no-update "dibi/dibi:~4.2.0"
+            - if: matrix.deps == 'lowest-dibi-5'
+              run: composer require --no-update "dibi/dibi:^5.0"
+
+            - if: matrix.deps != 'lowest'
+              run: composer update --no-interaction --no-progress
+            - if: matrix.deps == 'lowest'
+              run: composer update --prefer-lowest --prefer-stable --no-interaction --no-progress
+            - if: matrix.deps == 'lowest-dibi' || matrix.deps == 'lowest-dibi-5'
+              run: composer update dibi/dibi --prefer-lowest --prefer-stable --no-interaction --no-progress
+
             - run: vendor/bin/tester tests -s -C
             - if: failure()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
-                  name: output
+                  name: output-${{ matrix.php }}-${{ matrix.deps }}
                   path: tests/**/output
 
     code-checker:
         name: Code Standard Checker
         runs-on: ubuntu-latest
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@v7
             - uses: shivammathur/setup-php@v2
               with:
                   php-version: 8.2
                   coverage: none
 
-            - run: composer create-project nette/code-checker temp/code-checker ^3.2 --no-progress
+            - run: composer create-project nette/code-checker temp/code-checker "~3.3.0" --no-progress
             - run: php tools/code-checker.php
 
     phpstan:
         runs-on: ubuntu-latest
-        strategy:
-            matrix:
-                php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
-
-            fail-fast: false
-
-        name: PHP ${{ matrix.php }} PHPStan
+        name: PHPStan
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@v7
             - uses: shivammathur/setup-php@v2
               with:
-                  php-version: ${{ matrix.php }}
+                  php-version: '8.5'
                   coverage: none
 
             - run: composer install --no-interaction

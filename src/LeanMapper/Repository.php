@@ -214,9 +214,7 @@ abstract class Repository
     protected function deleteFromDatabase($arg)
     {
         $primaryKey = $this->mapper->getPrimaryKey($this->getTable());
-        $idField = $this->mapper->getEntityField($this->getTable(), $primaryKey);
-
-        $id = ($arg instanceof Entity) ? $arg->$idField : $arg;
+        $id = ($arg instanceof Entity) ? $this->getIdValue($arg) : $arg;
         return $this->connection->query(
             'DELETE FROM %n WHERE %n = ?',
             $this->getTable(),
@@ -231,8 +229,7 @@ abstract class Repository
      */
     protected function persistHasManyChanges(Entity $entity): void
     {
-        $primaryKey = $this->mapper->getPrimaryKey($this->getTable());
-        $idField = $this->mapper->getEntityField($this->getTable(), $primaryKey);
+        $id = $this->getIdValue($entity);
         $driver = $this->connection->getDriver();
 
         foreach ($entity->getHasManyRowDifferences() as $key => $difference) {
@@ -242,7 +239,7 @@ abstract class Repository
                 if ($count > 0) {
                     for ($i = 0; $i < $count; $i++) {
                         $multiInsert[] = [
-                            $columnReferencingSourceTable => $entity->$idField,
+                            $columnReferencingSourceTable => $id,
                             $columnReferencingTargetTable => $value,
                         ];
                     }
@@ -253,7 +250,7 @@ abstract class Repository
                             $relationshipTable,
                             $relationshipTable,
                             $columnReferencingSourceTable,
-                            $entity->$idField,
+                            $id,
                             $columnReferencingTargetTable,
                             $value,
                             -$count
@@ -264,7 +261,7 @@ abstract class Repository
                             $relationshipTable,
                             $relationshipTable,
                             $columnReferencingSourceTable,
-                            $entity->$idField,
+                            $id,
                             $columnReferencingTargetTable,
                             $value,
                             -$count
@@ -274,7 +271,7 @@ abstract class Repository
                             'DELETE FROM %n WHERE %n = ? AND %n = ? %lmt',
                             $relationshipTable,
                             $columnReferencingSourceTable,
-                            $entity->$idField,
+                            $id,
                             $columnReferencingTargetTable,
                             $value,
                             -$count
@@ -414,7 +411,7 @@ abstract class Repository
             $idField = $this->mapper->getEntityField($table, $primaryKey);
             $value = $entity->$idField;
             if (!($value instanceof Entity)) {
-                return $value;
+                return $entity->getRowData()[$primaryKey];
             }
             $entity = $value;
             $table = $this->mapper->getTable(get_class($entity));

@@ -7,6 +7,8 @@ Lean Mapper is a tiny ORM based on powerful [Dibi database abstraction library](
 
 See [www.leanmapper.com](http://www.leanmapper.com) for more information, usage examples and documentation.
 
+See [CHANGELOG.md](CHANGELOG.md) for changes between versions.
+
 License
 -------
 

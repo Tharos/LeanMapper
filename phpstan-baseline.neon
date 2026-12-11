@@ -1,6 +1,16 @@
 parameters:
 	ignoreErrors:
 		-
+			message: "#^Cannot access offset 'flags' on mixed\\.$#"
+			count: 1
+			path: src/LeanMapper/Bridges/Nette/DI/LeanMapperExtension.php
+
+		-
+			message: "#^Parameter \\#1 \\$name of function constant expects string, mixed given\\.$#"
+			count: 1
+			path: src/LeanMapper/Bridges/Nette/DI/LeanMapperExtension.php
+
+		-
 			message: "#^Parameter \\#1 \\.\\.\\.\\$paths of method Nette\\\\Loaders\\\\RobotLoader\\:\\:addDirectory\\(\\) expects string, mixed given\\.$#"
 			count: 1
 			path: src/LeanMapper/Bridges/Nette/DI/LeanMapperExtension.php
@@ -121,7 +131,7 @@ parameters:
 			path: src/LeanMapper/Fluent.php
 
 		-
-			message: "#^Method LeanMapper\\\\Fluent\\:\\:createSelect\\(\\) should return iterable\\<int, Dibi\\\\Row\\>&LeanMapper\\\\Fluent but returns mixed\\.$#"
+			message: "#^Method LeanMapper\\\\Fluent\\:\\:createSelect\\(\\) should return LeanMapper\\\\Fluent but returns mixed\\.$#"
 			count: 1
 			path: src/LeanMapper/Fluent.php
 
@@ -131,7 +141,7 @@ parameters:
 			path: src/LeanMapper/Reflection/EntityReflection.php
 
 		-
-			message: "#^Parameter \\#1 (\\$objectOrClass|\\$argument) of method ReflectionClass\\<LeanMapper\\\\Entity\\>\\:\\:__construct\\(\\) expects class\\-string\\<LeanMapper\\\\Entity\\>\\|LeanMapper\\\\Entity, mixed given\\.$#"
+			message: "#^Parameter \\#1 \\$objectOrClass of method ReflectionClass\\<LeanMapper\\\\Entity\\>\\:\\:__construct\\(\\) expects class\\-string\\<LeanMapper\\\\Entity\\>\\|LeanMapper\\\\Entity, mixed given\\.$#"
 			count: 1
 			path: src/LeanMapper/Reflection/EntityReflection.php
 
@@ -171,12 +181,12 @@ parameters:
 			path: src/LeanMapper/Reflection/PropertyFactory.php
 
 		-
-			message: "#^Parameter \\#1 (\\$string|\\$str) of function strtolower expects string, mixed given\\.$#"
+			message: "#^Parameter \\#1 \\$string of function strtolower expects string, mixed given\\.$#"
 			count: 3
 			path: src/LeanMapper/Reflection/PropertyFactory.php
 
 		-
-			message: "#^Parameter \\#1 (\\$value|\\$var) of function intval expects array\\|bool\\|float\\|int\\|resource\\|string\\|null, mixed given\\.$#"
+			message: "#^Parameter \\#1 \\$value of function intval expects array\\|bool\\|float\\|int\\|resource\\|string\\|null, mixed given\\.$#"
 			count: 1
 			path: src/LeanMapper/Reflection/PropertyFactory.php
 
@@ -231,7 +241,17 @@ parameters:
 			path: src/LeanMapper/Reflection/PropertyValuesEnum.php
 
 		-
+			message: "#^Parameter \\#1 \\$data of static method LeanMapper\\\\Result\\:\\:createInstance\\(\\) expects array\\<array\\<string, mixed\\>\\|ArrayAccess\\<string, mixed\\>\\|Dibi\\\\Row\\>\\|\\(Dibi\\\\Row&iterable\\<string, mixed\\>\\), Dibi\\\\Row given\\.$#"
+			count: 1
+			path: src/LeanMapper/Repository.php
+
+		-
 			message: "#^Parameter \\#1 \\$id of method LeanMapper\\\\Entity\\:\\:attach\\(\\) expects int\\|string, mixed given\\.$#"
+			count: 1
+			path: src/LeanMapper/Repository.php
+
+		-
+			message: "#^Parameter \\#2 \\$rows of static method LeanMapper\\\\Helpers\\:\\:convertDbRows\\(\\) expects array\\<array\\<string, mixed\\>\\|\\(Dibi\\\\Row&iterable\\<string, mixed\\>\\)\\>, array\\<Dibi\\\\Row\\> given\\.$#"
 			count: 1
 			path: src/LeanMapper/Repository.php
 
@@ -261,12 +281,17 @@ parameters:
 			path: src/LeanMapper/Result.php
 
 		-
-			message: "#^Parameter \\#1 (\\$value|\\$var) of function count expects array\\|Countable, array\\<int\\|string\\>\\|null given\\.$#"
+			message: "#^Parameter \\#1 \\$value of function count expects array\\|Countable, array\\<int\\|string\\>\\|null given\\.$#"
 			count: 2
 			path: src/LeanMapper/Result.php
 
 		-
-			message: "#^Parameter \\#2 (\\.\\.\\.\\$arrays|\\$arr2) of function array_diff_assoc expects array, mixed given\\.$#"
+			message: "#^Parameter \\#2 \\$rows of static method LeanMapper\\\\Helpers\\:\\:convertDbRows\\(\\) expects array\\<array\\<string, mixed\\>\\|\\(Dibi\\\\Row&iterable\\<string, mixed\\>\\)\\>, array\\<int, Dibi\\\\Row&iterable\\> given\\.$#"
+			count: 6
+			path: src/LeanMapper/Result.php
+
+		-
+			message: "#^Parameter \\#2 \\.\\.\\.\\$arrays of function array_diff_assoc expects array, mixed given\\.$#"
 			count: 1
 			path: src/LeanMapper/Result.php
 

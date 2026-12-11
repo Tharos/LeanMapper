@@ -2,7 +2,6 @@
 
 declare(strict_types=1);
 
-use LeanMapper\Connection;
 use LeanMapper\Entity;
 use Tester\Assert;
 
@@ -10,7 +9,7 @@ require_once __DIR__ . '/../bootstrap.php';
 require_once __DIR__ . '/../libs/DummyDrivers.php';
 
 $driver = new PostgreDummyDriver;
-$connection = new Connection([
+$connection = new PostgreDummyConnection([
     'driver' => $driver,
 ]);
 $mapper = Tests::createMapper();
