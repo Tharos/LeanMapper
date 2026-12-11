@@ -240,6 +240,27 @@ class Result implements \Iterator
         }
         $this->modified[$id][$key] = true;
         $this->data[$id][$key] = $value;
+        $this->cleanStaleReferencedResults($key, $value);
+    }
+
+
+    /**
+     * Removes cached referenced Results (via given column) which don't contain row with given id,
+     * so that changed foreign key is not resolved against stale cache
+     *
+     * @param  mixed $id
+     */
+    private function cleanStaleReferencedResults(string $viaColumn, $id): void
+    {
+        if (!is_int($id) && !is_string($id)) {
+            return;
+        }
+        $pattern = '~^[^(]+\\(' . preg_quote($viaColumn, '~') . '\\)(#.*)?$~';
+        foreach ($this->referenced as $key => $referencedResult) {
+            if (!isset($referencedResult->data[$id]) && preg_match($pattern, $key)) {
+                unset($this->referenced[$key]);
+            }
+        }
     }
 
 

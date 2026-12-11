@@ -35,20 +35,30 @@ class ReviewRepository extends \LeanMapper\Repository
         if ($row === false) {
             throw new \Exception('Entity was not found.');
         }
-		/** @var Review */
+        /** @var Review */
         return $this->createEntity($row);
     }
 }
 
 class BookRepository extends \LeanMapper\Repository
 {
+    /**
+     * @param  int[] $ids
+     * @return Book[]
+     */
+    public function findByIds(array $ids): array
+    {
+        /** @var Book[] */
+        return array_values($this->createEntities($this->connection->select('*')->from($this->getTable())->where('id IN %in', $ids)->orderBy('id')->fetchAll()));
+    }
+
     public function find($id): Book
     {
         $row = $this->connection->select('*')->from($this->getTable())->where('id = %i', $id)->fetch();
         if ($row === false) {
             throw new \Exception('Entity was not found.');
         }
-		/** @var Book */
+        /** @var Book */
         return $this->createEntity($row);
     }
 }
@@ -61,7 +71,7 @@ class AuthorRepository extends \LeanMapper\Repository
         if ($row === false) {
             throw new \Exception('Entity was not found.');
         }
-		/** @var Author */
+        /** @var Author */
         return $this->createEntity($row);
     }
 }
@@ -79,7 +89,7 @@ $reviewRepository = new ReviewRepository($connection, $mapper, $entityFactory);
 $bookRepository = new BookRepository($connection, $mapper, $entityFactory);
 $authorRepository = new AuthorRepository($connection, $mapper, $entityFactory);
 
-test('HasOne relationship cache remains stale without persist', static function () use ($reviewRepository, $authorRepository) {
+test('HasOne relationship cache is refreshed without persist', static function () use ($reviewRepository, $authorRepository) {
     $review = $reviewRepository->find(2);
     $book = $review->book;
 
@@ -94,7 +104,8 @@ test('HasOne relationship cache remains stale without persist', static function 
     $reloadedBook = $review->book;
 
     Assert::same('Mutated without persist', $reloadedBook->name, 'Scalar properties share the Result $data array and sync across wrappers even without persist().');
-    Assert::null($reloadedBook->author, 'The new entity wrapper hits the stale $referenced array in the shared Result object, which lacks the new foreign key and returns null.');
+    Assert::notNull($reloadedBook->author, 'Changed foreign key invalidates the stale referenced Result shared by entity wrappers.');
+    Assert::same(1, $reloadedBook->author->id);
 
     Assert::notNull($book->author, 'The original entity instance retains the unpersisted relation in its Row\'s $referencedRows property.');
     Assert::same(1, $book->author->id, 'The original entity instance still points to the unpersisted author ID.');
@@ -121,4 +132,46 @@ test('HasOne relationship cache invalidation with persist', static function () u
     Assert::notNull($reloadedBook->author, 'The new entity wrapper should query the database since markAsUpdated() cleared the shared Result\'s $referenced array.');
     Assert::same(2, $reloadedBook->author->id, 'The new entity wrapper should reflect the persisted author ID.');
     Assert::same($newAuthor->name, $reloadedBook->author->name, 'The new entity wrapper should reflect the persisted author name.');
+});
+
+test('HasOne relationship cache is kept when foreign key does not change', static function () use ($connection, $reviewRepository, $bookRepository) {
+    $queries = [];
+    $connection->onEvent[] = static function ($event) use (&$queries) {
+        $queries[] = $event->sql;
+    };
+
+    $review = $reviewRepository->find(1);
+    $book = $review->book;
+    $authorId = $book->author->id;
+
+    $book->name = 'Mutated name only';
+    $bookRepository->persist($book);
+
+    $queries = [];
+    $reloadedBook = $review->book;
+    Assert::same('Mutated name only', $reloadedBook->name);
+    Assert::same($authorId, $reloadedBook->author->id);
+    Assert::same([], $queries, 'No query is executed when no foreign key changed.');
+
+    array_pop($connection->onEvent);
+});
+
+test('HasOne relationship cache is kept when foreign key changes to already loaded row', static function () use ($connection, $mapper, $entityFactory) {
+    $queries = [];
+    $connection->onEvent[] = static function ($event) use (&$queries) {
+        $queries[] = $event->sql;
+    };
+
+    $bookRepository = new BookRepository($connection, $mapper, $entityFactory);
+    [$book3, $book4] = $bookRepository->findByIds([3, 4]);
+    Assert::same(3, $book3->author->id);
+    Assert::same(5, $book4->author->id); // authors of both books are loaded by single query
+
+    $queries = [];
+    $book3->author = $book4->author;
+    Assert::same(5, $book3->author->id);
+    Assert::same(5, $book4->author->id);
+    Assert::same([], $queries, 'Author is already present in the shared referenced Result, no query is needed.');
+
+    array_pop($connection->onEvent);
 });
