@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.3.2] - 2026-12-11
+
+### Fixed
+
+- Entity: hasOne relationship returned stale value (`null`) after foreign key change, when entity was accessed via another instance sharing the same result ([#172](https://github.com/Tharos/LeanMapper/pull/172))
+
 ## [4.3.1] - 2026-12-11
 
 ### Changed
@@ -79,7 +85,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Older versions: see [GitHub Releases](https://github.com/Tharos/LeanMapper/releases).
 
-[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.3.1...HEAD
+[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.3.2...HEAD
+[4.3.2]: https://github.com/Tharos/LeanMapper/compare/v4.3.1...v4.3.2
 [4.3.1]: https://github.com/Tharos/LeanMapper/compare/v4.3.0...v4.3.1
 [4.3.0]: https://github.com/Tharos/LeanMapper/compare/v4.2.2...v4.3.0
 [4.2.2]: https://github.com/Tharos/LeanMapper/compare/v4.2.1...v4.2.2
