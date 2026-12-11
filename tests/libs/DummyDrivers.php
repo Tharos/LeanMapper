@@ -140,3 +140,16 @@ class PostgreDummyDriver extends \Dibi\Drivers\PostgreDriver
         return "'" . strtr($value, ["'" => "\\'"]) . "'";
     }
 }
+
+
+/**
+ * Dibi 5.1 calls $driver->getResource() in Connection::__destruct(), which fails on the never-connected
+ * PostgreDummyDriver (uninitialized typed property). The driver's getResource() can't be overridden compatibly
+ * with all supported Dibi versions, so the destructor is disabled here instead.
+ */
+class PostgreDummyConnection extends Connection
+{
+    public function __destruct()
+    {
+    }
+}

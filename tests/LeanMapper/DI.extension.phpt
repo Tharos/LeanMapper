@@ -64,7 +64,13 @@ $container = $configurator->createContainer();
 \Tester\Assert::true($container instanceof \Nette\DI\Container);
 
 $connection = $container->getService('LeanMapper.connection');
-\Tester\Assert::same([
-    [$container->getService('LeanMapper.panel'), 'logEvent'],
-    [$container->getService('LeanMapper.fileLogger'), 'logEvent'],
-], $connection->onEvent);
+$panel = $container->getService('LeanMapper.panel');
+$onEvent = $connection->onEvent;
+\Tester\Assert::count(2, $onEvent);
+// Dibi < 5.1 registers [$panel, 'logEvent'], Dibi >= 5.1 registers $panel->logEvent(...)
+if ($onEvent[0] instanceof \Closure) {
+    \Tester\Assert::same($panel, (new \ReflectionFunction($onEvent[0]))->getClosureThis());
+} else {
+    \Tester\Assert::same([$panel, 'logEvent'], $onEvent[0]);
+}
+\Tester\Assert::same([$container->getService('LeanMapper.fileLogger'), 'logEvent'], $onEvent[1]);
