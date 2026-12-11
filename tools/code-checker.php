@@ -6,7 +6,7 @@ $autoload = __DIR__ . '/../temp/code-checker/vendor/autoload.php';
 
 if (@!include $autoload) {
     echo "Install nette/code-checker using Composer into directory ../temp/code-checker, use\n";
-    echo "composer create-project nette/code-checker temp/code-checker ^3.2\n";
+    echo "composer create-project nette/code-checker temp/code-checker ~3.3.0\n";
     exit(1);
 }
 

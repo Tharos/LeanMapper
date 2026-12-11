@@ -68,7 +68,7 @@ jobs:
                   php-version: 8.2
                   coverage: none
 
-            - run: composer create-project nette/code-checker temp/code-checker ^3.2 --no-progress
+            - run: composer create-project nette/code-checker temp/code-checker "~3.3.0" --no-progress
             - run: php tools/code-checker.php
 
     phpstan:
