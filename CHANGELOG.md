@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+
+- Support for Nette 2.4 in Nette DI extension – `nette/di` < 3.0.1 is now declared as conflict. Applications on Nette 2.4 stay on Lean Mapper 4.3.x.
+
 ## [4.3.2] - 2026-12-11
 
 ### Fixed
