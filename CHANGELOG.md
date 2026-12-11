@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.4.0] - 2026-12-12
+
+This is the last minor version supporting PHP 7.4.
+
 ### Removed
 
 - Support for Nette 2.4 in Nette DI extension – `nette/di` < 3.0.1 is now declared as conflict. Applications on Nette 2.4 stay on Lean Mapper 4.3.x.
@@ -89,7 +93,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Older versions: see [GitHub Releases](https://github.com/Tharos/LeanMapper/releases).
 
-[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.3.2...HEAD
+[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.4.0...HEAD
+[4.4.0]: https://github.com/Tharos/LeanMapper/compare/v4.3.2...v4.4.0
 [4.3.2]: https://github.com/Tharos/LeanMapper/compare/v4.3.1...v4.3.2
 [4.3.1]: https://github.com/Tharos/LeanMapper/compare/v4.3.0...v4.3.1
 [4.3.0]: https://github.com/Tharos/LeanMapper/compare/v4.2.2...v4.3.0
