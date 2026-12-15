@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Reflection: types imported by `use` statement with leading backslash (e.g. `use \Foo\Bar;`) were resolved incorrectly on PHP 8
+
 ## [4.4.0] - 2026-12-12
 
 This is the last minor version supporting PHP 7.4.
