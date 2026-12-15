@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.4.1] - 2026-12-15
+
+### Fixed
+
+- Reflection: types imported by `use` statement with leading backslash (e.g. `use \Foo\Bar;`) were resolved incorrectly on PHP 8
+
 ## [4.4.0] - 2026-12-12
 
 This is the last minor version supporting PHP 7.4.
@@ -93,7 +99,8 @@ This is the last minor version supporting PHP 7.4.
 
 Older versions: see [GitHub Releases](https://github.com/Tharos/LeanMapper/releases).
 
-[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.4.0...HEAD
+[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.4.1...HEAD
+[4.4.1]: https://github.com/Tharos/LeanMapper/compare/v4.4.0...v4.4.1
 [4.4.0]: https://github.com/Tharos/LeanMapper/compare/v4.3.2...v4.4.0
 [4.3.2]: https://github.com/Tharos/LeanMapper/compare/v4.3.1...v4.3.2
 [4.3.1]: https://github.com/Tharos/LeanMapper/compare/v4.3.0...v4.3.1
