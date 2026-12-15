@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.5.0] - 2026-12-15
+
+### Removed
+
+- Support for PHP 7.4 – minimal supported version is now PHP 8.0 (`php: 8.0 - 8.5`).
+- Support for Dibi 4 – Dibi 5 is now required (`dibi/dibi: ^5.0`). See [Dibi releases](https://github.com/dg/dibi/releases) for upgrade notes.
+- Support for `nette/di` < 3.0.6 and `nette/robot-loader` < 3.2.4 (and 3.3.0) in Nette DI extension (declared as conflicts) – these versions are not compatible with PHP 8.0.
+
+Applications which don't meet these requirements stay on Lean Mapper 4.4.x (Composer resolves it automatically).
+
 ## [4.4.1] - 2026-12-15
 
 ### Fixed
@@ -99,7 +109,8 @@ This is the last minor version supporting PHP 7.4.
 
 Older versions: see [GitHub Releases](https://github.com/Tharos/LeanMapper/releases).
 
-[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.4.1...HEAD
+[Unreleased]: https://github.com/Tharos/LeanMapper/compare/v4.5.0...HEAD
+[4.5.0]: https://github.com/Tharos/LeanMapper/compare/v4.4.1...v4.5.0
 [4.4.1]: https://github.com/Tharos/LeanMapper/compare/v4.4.0...v4.4.1
 [4.4.0]: https://github.com/Tharos/LeanMapper/compare/v4.3.2...v4.4.0
 [4.3.2]: https://github.com/Tharos/LeanMapper/compare/v4.3.1...v4.3.2
